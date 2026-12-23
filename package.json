@@ -1,0 +1,12 @@
+{
+  "name": "terrain-journeys",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Scroll-driven 3D journeys over real terrain, built with three.js",
+  "scripts": {
+    "build": "esbuild src/islands.js src/jharkhand.js --bundle --minify --format=iife --target=es2020 --legal-comments=eof --outdir=js",
+    "start": "npm run build && python -m http.server 8080"
+  },
+  "dependencies": { "three": "0.170.0" },
+  "devDependencies": { "esbuild": "0.25.0" }
+}

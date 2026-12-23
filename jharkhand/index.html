@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From Ranchi by road: Jharkhand in 3D</title>
+<meta name="description" content="Pick a place and the car sets off from Ranchi over the real hills, with the fare beside it.">
+<meta property="og:title" content="From Ranchi by road: Jharkhand in 3D">
+<meta property="og:description" content="Pick a place and the car sets off from Ranchi. The fare shows beside it.">
+<meta property="og:image" content="https://harsh07032004.github.io/terrain-journeys/docs/jharkhand.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#ece3cf;--sheet:#f5eedd;--ink:#1e2b24;--soft:#4f5a4a;--rule:#b9b094;--flame:#b8441a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.5 Mukta,system-ui,sans-serif}
+.note{background:var(--ink);color:var(--paper);font-size:15px;padding:8px 20px;text-align:center}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+button,select,input{font:inherit;color:var(--ink);border-radius:2px;border:1px solid var(--ink);background:var(--sheet);min-height:46px;padding:8px 12px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--flame);outline-offset:2px}
+#hero{position:relative;height:calc(100svh - 39px);min-height:640px;max-height:1000px;overflow:hidden;background:#e4d2a6}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .5s}
+#view[data-ready]{opacity:1}#view:active{cursor:grabbing}
+header{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 26px;z-index:3;pointer-events:none}
+header>*{pointer-events:auto}
+header b{font:400 25px/1.2 "Tiro Devanagari Hindi",Georgia,serif}
+.head{position:absolute;left:26px;top:74px;max-width:520px;z-index:2;pointer-events:none}
+.head{transition:opacity .4s}.stage[data-mode=drive] .head,.stage[data-mode=there] .head{opacity:0}
+h1{font:400 clamp(34px,3.7vw,54px)/1.12 "Tiro Devanagari Hindi",Georgia,serif;margin:0 0 6px}
+.lead{margin:0;font-size:19px;max-width:34ch}
+h2{font:400 27px/1.25 "Tiro Devanagari Hindi",Georgia,serif;margin:46px 0 10px;padding-top:18px;border-top:1px solid var(--ink)}
+.panel{position:absolute;right:26px;top:84px;width:348px;background:var(--sheet);border:1px solid var(--ink);padding:18px 20px 20px;z-index:3}
+label{display:block;font-weight:600;font-size:16px;margin:10px 0 3px}
+form>label:first-child{margin-top:0}
+form select,form input{width:100%}
+.two{display:grid;grid-template-columns:1.5fr 1fr;gap:12px}
+.price{font:400 36px/1.15 "Tiro Devanagari Hindi",Georgia,serif;margin:14px 0 0}
+.small{font-size:15px;line-height:1.35;color:var(--soft);margin:2px 0 12px}
+.go{display:block;text-align:center;text-decoration:none;background:var(--flame);color:#fbf4e4;border:1px solid var(--flame);border-radius:2px;font-weight:700;font-size:19px;padding:12px}
+.picks{position:absolute;left:26px;right:392px;bottom:22px;display:flex;flex-wrap:wrap;gap:7px;z-index:3}
+.picks button{font-size:15.5px;min-height:42px;padding:6px 10px}
+.picks button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.tag{position:absolute;left:0;top:0;font:600 15px/1.2 Mukta,sans-serif;white-space:nowrap;background:var(--sheet);color:var(--ink);border:1px solid var(--ink);border-radius:2px;padding:4px 8px;min-height:0;opacity:0;transition:opacity .25s;z-index:1;will-change:transform}
+.tag.on{background:var(--flame);border-color:var(--flame);color:#fbf4e4}
+#km{background:var(--ink);color:var(--paper);pointer-events:none;font-variant-numeric:tabular-nums}
+.flatmap{position:absolute;left:0;right:374px;top:150px;bottom:80px;display:grid;place-items:center}
+.flatmap svg{width:min(100%,760px);max-height:100%}
+#hero.live .flatmap{display:none}
+.flatmap text{font:600 16px Mukta,sans-serif;fill:var(--ink)}
+.road{stroke:#a99f82;stroke-width:2.5;fill:none}.road.on{stroke:var(--flame);stroke-width:4}
+.place{cursor:pointer}.place circle.dot{fill:var(--sheet);stroke:var(--ink);stroke-width:2}.place.on circle.dot{fill:var(--flame);stroke:var(--flame)}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-weight:600;border-bottom-color:var(--ink)}
+td:last-child,th:last-child{text-align:right;padding-right:0;white-space:nowrap}
+footer{margin:54px 0 30px;padding-top:14px;border-top:1px solid var(--rule);font-size:15px;color:var(--soft)}
+@media(max-width:860px){
+#hero{height:auto;min-height:0;max-height:none;overflow:visible;background:var(--paper)}
+.stage{position:relative;height:min(68svh,620px);min-height:420px;overflow:hidden;background:#e4d2a6;border-bottom:1px solid var(--ink)}
+header{padding:12px 16px}header b{font-size:21px}
+.stage[data-mode=map] .head{opacity:0}.head{left:16px;right:16px;top:66px}.lead{display:none}h1{font-size:32px;max-width:11ch}
+.picks{position:static;flex-wrap:nowrap;overflow-x:auto;padding:12px 16px;right:auto;scrollbar-width:none}.picks button{flex:none;min-height:46px}
+.panel{position:static;width:auto;margin:0 16px}
+.flatmap{right:0;top:100px;bottom:0}.flatmap text{font-size:23px}
+.wrap{padding:0 16px}}
+@media(min-width:861px){.stage{position:absolute;inset:0}}
+@media(prefers-reduced-motion:reduce){#view,.tag{transition:none}}
+</style>
+</head>
+<body>
+<div class="note" id="note"></div>
+<section id="hero">
+<header><b id="shop"></b><button id="lang" type="button"></button></header>
+<div class="stage">
+<div class="flatmap"><svg id="map" viewBox="0 0 560 470" aria-hidden="true"></svg></div>
+<canvas id="view" aria-hidden="true"></canvas>
+<div id="tags"></div><span class="tag" id="km"></span>
+<div class="head"><h1 data-t="h1"></h1><p class="lead" data-t="lead"></p></div>
+</div>
+<div class="picks" id="picks"></div>
+<form class="panel" id="f" onsubmit="return false">
+<label for="to" data-t="to"></label><select id="to"></select>
+<div class="two"><div><label for="car" data-t="car"></label><select id="car"></select></div>
+<div><label for="days" data-t="days"></label><select id="days"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div></div>
+<label for="day" data-t="day"></label><input id="day" type="date">
+<p class="price" id="price" aria-live="polite"></p>
+<p class="small" data-t="approx"></p>
+<a class="go" id="go" target="_blank" rel="noopener" data-t="go"></a>
+</form>
+</section>
+<div class="wrap">
+<main>
+<h2 data-t="cars"></h2>
+<table id="cars"></table>
+<h2 data-t="ask"></h2>
+<table><tbody id="qa"></tbody></table>
+</main>
+<footer><span data-t="foot"></span><br>Land heights: SRTM, through the Mapzen open terrain tiles. Land colours: NASA Blue Marble. 3D: three.js.</footer>
+</div>
+<script>
+var T = {
+ hi: { lang: "English", note: "यह एक 3D नमूना है। गाड़ियाँ और दरें बनाई हुई हैं।", you: "आपकी एजेंसी", shop: "राँची टूर",
+  h1: "राँची से गाड़ी और टूर", lead: "जगह चुनिए, गाड़ी चल पड़ेगी। किराया साथ में दिखेगा।", all: "पूरा नक्शा", home: "राँची",
+  to: "कहाँ जाना है", car: "गाड़ी", days: "कितने दिन", day: "तारीख", approx: "अंदाज़न किराया। दरें और दूरी सिर्फ़ नमूने के लिए हैं।", go: "WhatsApp पर पूछिए",
+  cars: "गाड़ियाँ और दरें", h: ["गाड़ी", "सीट", "प्रति किमी"], ask: "ग्राहक अक्सर पूछते हैं", km: "किमी", seat: "सीट",
+  qa: [["क्या टोल और पार्किंग शामिल है?", "नहीं, वह अलग से लगती है। बिल दिखाया जाता है।"], ["रात रुकने का ड्राइवर भत्ता?", "₹400 प्रति रात, किराये में जोड़ा हुआ है।"], ["सबसे कम कितना किलोमीटर लगता है?", "एक दिन का कम से कम 250 किमी।"]],
+  foot: "यह नमूना है। एजेंसी, गाड़ियाँ, दरें और जवाब बनाए हुए हैं।",
+  msg: "नमस्ते, मुझे {p} जाना है।\nगाड़ी: {c}\nदिन: {d}\nतारीख: {w}\nवेबसाइट पर अंदाज़न किराया: {r}\nक्या गाड़ी मिल जाएगी?", soon: "अभी तय नहीं" },
+ en: { lang: "हिन्दी", note: "A 3D demo by Harsh Kumar. The cars and rates are made up.", you: "your agency", shop: "Ranchi Tours",
+  h1: "Cars and trips from Ranchi", lead: "Pick a place and the car sets off. The fare shows beside it.", all: "Whole map", home: "Ranchi",
+  to: "Where to", car: "Car", days: "Days", day: "Date", approx: "Rough fare. Rates and distances are only for this sample.", go: "Ask on WhatsApp",
+  cars: "Cars and rates", h: ["Car", "Seats", "Per km"], ask: "What customers ask", km: "km", seat: "seats",
+  qa: [["Are toll and parking included?", "No, they are extra. You get to see the receipts."], ["Driver allowance for a night?", "₹400 a night, already added to the fare."], ["What is the least distance charged?", "250 km for each day."]],
+  foot: "This is a demo. The agency, cars, rates and answers are made up.",
+  msg: "Hello, I want to go to {p}.\nCar: {c}\nDays: {d}\nDate: {w}\nRough fare on the website: {r}\nIs a car available?", soon: "not decided yet" } };
+var P = [["patratu", "पतरातू घाटी", "Patratu Valley", 23.63, 85.28, 40, "w"], ["hundru", "हुंडरू जलप्रपात", "Hundru Falls", 23.45, 85.667, 45, "e"], ["dassam", "दशम जलप्रपात", "Dassam Falls", 23.143, 85.466, 40, "e"], ["rajrappa", "रजरप्पा मंदिर", "Rajrappa Temple", 23.634, 85.71, 75, "e"], ["netarhat", "नेतरहाट", "Netarhat", 23.467, 84.267, 155, "n"], ["betla", "बेतला नेशनल पार्क", "Betla National Park", 23.887, 84.19, 170, "n"], ["parasnath", "पारसनाथ", "Parasnath", 23.961, 86.137, 180, "e"], ["deoghar", "देवघर", "Deoghar", 24.485, 86.695, 250, "m"], ["gaya", "बोधगया", "Bodh Gaya", 24.696, 84.991, 220, "e"]];
+var C = [["Swift Dzire", 4, 13], ["Ertiga", 6, 17], ["Innova Crysta", 7, 22], ["Tempo Traveller", 12, 28]];
+var $ = function (i) { return document.getElementById(i); }, L = "en", place = "netarhat", trip = null, whole = false, tags = {};
+var who = "";
+var fit = function (lat, lon) { return [40 + (lon - 84.05) / (86.85 - 84.05) * 480, 440 - (lat - 22.98) / (24.82 - 22.98) * 410]; };
+var rs = function (n) { return "₹" + n.toLocaleString("en-IN"); };
+function fare() { var p = P.find(function (x) { return x[0] === place; }), d = +$("days").value, c = C[+$("car").value || 0]; return Math.round((Math.max(p[5] * 2, 250 * d) * c[2] + 400 * (d - 1)) / 50) * 50; }
+function map() {
+  var ns = "http://www.w3.org/2000/svg", svg = $("map"), o = fit(23.344, 85.31), n = L === "hi" ? 1 : 2; svg.textContent = "";
+  var add = function (t, a, parent, text) { var e = document.createElementNS(ns, t); for (var k in a) e.setAttribute(k, a[k]); if (text) e.textContent = text; (parent || svg).appendChild(e); return e; };
+  P.slice().sort(function (a, b) { return (a[0] === place) - (b[0] === place); }).forEach(function (p) {
+    var q = fit(p[3], p[4]), on = p[0] === place, g = add("g", { class: "place" + (on ? " on" : ""), });
+    var mx = (o[0] + q[0]) / 2 + (q[1] - o[1]) * .09, my = (o[1] + q[1]) / 2 - (q[0] - o[0]) * .09;
+    add("path", { class: "road", d: "M" + o + " Q" + [mx, my] + " " + q }, g);
+    add("circle", { class: "hit", cx: q[0], cy: q[1], r: 20, fill: "transparent" }, g); add("circle", { class: "dot", cx: q[0], cy: q[1], r: 6.5 }, g);
+    var k = p[6], up = k === "n" || k === "m", x = q[0] + (k === "w" ? -13 : k === "e" ? 13 : k === "n" ? -6 : 8), y = q[1] + (up ? -32 : 0), a = k === "w" || k === "m" ? "end" : "start";
+    add("text", { x: x, y: y, "text-anchor": a }, g, p[n]); add("text", { class: "km", x: x, y: y + 18, "text-anchor": a }, g, p[5] + " " + T[L].km);
+    g.addEventListener("click", function () { choose(p[0]); });
+  });
+  svg.querySelectorAll(".place").forEach(function (g) { svg.insertBefore(g.querySelector(".road").cloneNode(), svg.firstChild).setAttribute("class", "road" + (g.classList.contains("on") ? " on" : "")); g.querySelector(".road").remove(); });
+  var top = svg.querySelector(".road.on"); if (top) svg.insertBefore(top, svg.querySelector(".place"));
+  add("rect", { x: o[0] - 8, y: o[1] - 8, width: 16, height: 16, fill: "var(--ink)" }); add("text", { x: o[0] - 14, y: o[1] + 24, "text-anchor": "end", style: "font-size:20px" }, svg, L === "hi" ? "राँची" : "Ranchi");
+}
+function draw() {
+  var t = T[L], n = L === "hi" ? 1 : 2, car = $("car").value || "0"; document.documentElement.lang = L;
+  document.querySelectorAll("[data-t]").forEach(function (e) { e.textContent = t[e.dataset.t]; });
+  $("note").textContent = t.note.replace("{n}", who || t.you); $("shop").textContent = who || t.shop; $("lang").textContent = t.lang;
+  $("to").replaceChildren.apply($("to"), P.map(function (p) { return new Option(p[n], p[0], false, p[0] === place); }));
+  $("car").replaceChildren.apply($("car"), C.map(function (c, i) { return new Option(c[0] + " (" + c[1] + ")", i, false, String(i) === car); }));
+  var row = function (cells, tag) { var r = document.createElement("tr"); cells.forEach(function (x) { var d = document.createElement(tag || "td"); d.textContent = x; r.appendChild(d); }); return r; };
+  $("cars").replaceChildren.apply($("cars"), [row(t.h, "th")].concat(C.map(function (c) { return row([c[0], c[1], rs(c[2])]); })));
+  $("qa").replaceChildren.apply($("qa"), t.qa.map(function (q) { var r = row(q); r.lastChild.style.whiteSpace = "normal"; r.lastChild.style.textAlign = "left"; r.firstChild.style.width = "42%"; r.firstChild.style.fontWeight = 600; return r; }));
+  $("picks").replaceChildren.apply($("picks"), [["", t.all]].concat(P.map(function (p) { return [p[0], p[n]]; })).map(function (x) { var b = document.createElement("button"); b.type = "button"; b.textContent = x[1]; b.setAttribute("aria-pressed", trip ? (x[0] === (whole ? "" : place)) : x[0] === place); if (!x[0]) { b.hidden = !trip; b.onclick = function () { whole = true; trip.map(); marks(); }; } else b.onclick = function () { choose(x[0]); }; return b; }));
+  for (var id in tags) { tags[id].textContent = id === "home" ? t.home : P.find(function (p) { return p[0] === id; })[n]; tags[id].w = 0; }
+  $("km").dataset.unit = t.km; map(); marks(); sum();
+}
+function marks() { Array.prototype.forEach.call($("picks").children, function (b, i) { b.setAttribute("aria-pressed", i === 0 ? whole : !whole && P[i - 1][0] === place); }); for (var id in tags) tags[id].classList.toggle("on", !whole && id === place); $("to").value = place; }
+function choose(id) { place = id; whole = false; if (trip) trip.go(id); map(); marks(); sum(); if (innerWidth < 861) { var b = $("picks").children[P.findIndex(function (p) { return p[0] === id; }) + 1]; $("picks").scrollTo({ left: b.offsetLeft - 16, behavior: "smooth" }); } }
+function sum() {
+  var t = T[L], p = P.find(function (x) { return x[0] === place; }), v = $("day").value;
+  $("price").textContent = rs(fare());
+  var text = t.msg.replace("{p}", p[L === "hi" ? 1 : 2]).replace("{c}", C[+$("car").value][0]).replace("{d}", $("days").value).replace("{w}", v ? v.split("-").reverse().join("-") : t.soon).replace("{r}", rs(fare()));
+  $("go").href = "https://wa.me/?text=" + encodeURIComponent(text);
+}
+$("lang").onclick = function () { L = L === "hi" ? "en" : "hi"; draw(); };
+$("to").onchange = function () { choose(this.value); };
+$("car").addEventListener("change", function () { if (trip) trip.car(+this.value); });
+["car", "days", "day"].forEach(function (i) { $(i).addEventListener("input", sum); });
+$("days").value = "2"; draw();
+// The 3D view replaces the flat map once it is ready. Without it everything still works.
+function build() {
+  if (trip !== null || !window.Trip3D) return;
+  ["home"].concat(P.map(function (p) { return p[0]; })).forEach(function (id) { var b = document.createElement(id === "home" ? "span" : "button"); b.className = "tag"; if (id !== "home") { b.type = "button"; b.tabIndex = -1; b.onclick = function () { choose(id); }; } tags[id] = b; $("tags").appendChild(b); });
+  var small = innerWidth < 861 || (navigator.deviceMemory || 8) <= 4, still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  trip = undefined; document.fonts.load('40px "Tiro Devanagari Hindi"', who || "आपकी एजेंसी").catch(function () {}).then(function () {
+    return Trip3D.start({ canvas: $("view"), base: "land/", labels: tags, tag: $("km"), name: "राँची टूर", places: P.map(function (p) { return { id: p[0], lat: p[3], lon: p[4], km: p[5] }; }), lowPower: small, still: still });
+  }).catch(function () { return null; }).then(function (made) {
+    trip = made; if (!trip) { tags = {}; $("tags").textContent = ""; draw(); return; }
+    $("hero").classList.add("live"); var side = function () { trip.shift(innerWidth > 860 ? 187 : 0); }; side(); addEventListener("resize", side); trip.car(+$("car").value); draw();
+    if (still) { whole = true; marks(); } else setTimeout(function () { if (!whole && trip.mode !== "drive" && trip.mode !== "there") choose(place); }, 4600);
+  });
+}
+addEventListener("trip3d", build); build();
+</script>
+<script src="../js/jharkhand.js" async></script>
+</body></html>
